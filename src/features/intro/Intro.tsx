@@ -1,6 +1,6 @@
 import {Link} from 'react-router-dom';
 import {motion,useReducedMotion} from 'framer-motion';
-import {GraduationCap} from 'lucide-react';
+import {GraduationCap,Sparkles} from 'lucide-react';
 import Guide from '../../components/avatar/Guide';
 import HenryFace from '../../components/avatar/HenryFace';
 import TalkToHenryButton from '../../components/ui/TalkToHenryButton';
@@ -23,6 +23,19 @@ export default function Intro(){
         <Link className="choice-primary" to="/application">
           <motion.span className="cp-title" animate={reduce?{}:{x:[0,4,0]}} transition={{duration:1.6,repeat:Infinity,ease:'easeInOut'}}>{ch.primary}</motion.span>
           <span className="cp-sub">{ch.primarySub}</span>
+        </Link>
+        <Link className="choice-bonus" to="/redesign">
+          <span className="cb-text">
+            <span className="cb-badge"><Sparkles size={13}/> {ch.bonusBadge}</span>
+            <span className="cb-title">{ch.bonusTitle}</span>
+            <span className="cb-sub">{ch.bonusSub}</span>
+          </span>
+          <span className="bm-thumb" aria-hidden="true">
+            <span className="bm-thumb-aurora"><i/><i/></span>
+            <span className="bm-thumb-nav"><i/><b/><b/></span>
+            <span className="bm-thumb-h">{ch.bonusThumbTitle}</span>
+            <span className="bm-thumb-call"><span className="bm-thumb-orb"/><em/><em/><em className="me"/></span>
+          </span>
         </Link>
         <Link className="choice-secondary" to="/journey"><GraduationCap size={18}/> {ch.secondary}</Link>
       </motion.div>
