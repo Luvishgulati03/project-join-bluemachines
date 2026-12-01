@@ -2,6 +2,7 @@ import {useEffect} from 'react';
 import {Link} from 'react-router-dom';
 import {motion} from 'framer-motion';
 import {Lightbulb,Star} from 'lucide-react';
+import BonusCard from '../../components/ui/BonusCard';
 import TalkToHenryButton from '../../components/ui/TalkToHenryButton';
 import {appHeader as h,appLinks as l} from '../../content/application';
 import {jobCards,jobCopy} from '../../content/job';
@@ -30,6 +31,7 @@ export default function Application(){
       {h.lines.map((x,i)=><motion.p key={x} className="app-line" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{delay:.15+i*.12}}>{x}</motion.p>)}
       <p className="app-source">{h.source}</p>
       <Cta/>
+      <BonusCard className="app-bonus"/>
     </header>
     <Compare/>
     <Products/>

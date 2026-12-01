@@ -125,6 +125,15 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--display);letter-spacing:-.045
 .cb-badge{justify-self:start;display:inline-flex;align-items:center;gap:5px;font:700 11px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);padding:3px 9px;border-radius:99px;border:1px solid var(--amber)}
 .cb-title{font:700 clamp(19px,2vw,24px)/1.15 var(--display);letter-spacing:-.02em}
 .cb-sub{font-size:13.5px;color:var(--muted)}
+.choice-game{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;border:1px solid var(--border);background:var(--panel);color:var(--text);text-decoration:none;transition:border-color .25s,transform .25s,background .25s}
+.choice-game:hover{border-color:var(--border-strong);background:var(--panel-2);transform:translateY(-2px)}
+.cg-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:12px;background:var(--panel-3);color:var(--cyan)}
+.cg-text{display:grid;gap:2px;flex:1;min-width:0}
+.cg-title{font:650 16px var(--display);letter-spacing:-.01em}
+.cg-sub{font-size:13px;color:var(--muted)}
+.cg-arrow{color:var(--muted);transition:transform .25s}
+.choice-game:hover .cg-arrow{transform:translateX(3px);color:var(--text)}
+.app-bonus{max-width:640px;margin-top:22px}
 .choice-secondary{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;text-underline-offset:5px;padding:4px 2px}
 .choice-secondary:hover{color:var(--text)}
 .intro-henry{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px;max-width:640px;padding:16px 18px;border-radius:18px;border:1.5px solid var(--cyan);background:var(--panel-2);box-shadow:0 0 30px var(--cyan-soft)}

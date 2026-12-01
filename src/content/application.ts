@@ -73,7 +73,8 @@ export const introChoice={
   bonusTitle:'i redesigned your homepage →',
   bonusSub:'a full concept of bluemachines.ai, with a live sample call right in the hero.',
   bonusThumbTitle:'Enterprise AI built around your business',
-  secondary:'or play the voice ai agent breakdown first · an 8-step game, ~2 min',
+  gameTitle:'play the voice ai agent breakdown',
+  gameSub:'an 8-step game on how a voice agent works · ~2 min',
   henryTitle:'want a conversation instead?',
   henryBody:'henry is my ai twin. ask it anything about me.'
 };
