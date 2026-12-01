@@ -4,6 +4,7 @@ export const links={
   resume:'https://luvishgulati.com/assets/Luvish_Gulati_Resume.pdf',
   github:'https://github.com/Luvishgulati03',
   portfolio:'https://luvishgulati.com',
+  henryTalk:'https://henry.luvishgulati.com/public/talk',
   blueMain:'https://bluemachines.ai/',
   blueRole:'https://onboarding.bluemachines.ai/pre-joining/the-role',
   blueSystems:'https://onboarding.bluemachines.ai/pre-joining/systems-thinking-intro',

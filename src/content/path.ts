@@ -1,0 +1,52 @@
+import type {BlockId} from './blocks';
+
+export type StopId='call'|'prompt'|'boxes'|'decide'|'api'|'henry'|'studio'|'job';
+export type Stop={id:StopId;n:number;title:string;route:string;block?:BlockId;unit:number;big?:boolean};
+export type SideStop={id:'orb'|'redesign';title:string;route:string;after:StopId;kind:'chest'|'idea';note:string};
+
+export const units=[
+  {n:1,title:'a call comes in'},
+  {n:2,title:'when things break'},
+  {n:3,title:'what i build now'},
+  {n:4,title:'the main thing'}
+];
+
+export const stops:Stop[]=[
+  {id:'call',n:1,title:'answer the call',route:'/lesson/1',block:'voice',unit:1},
+  {id:'prompt',n:2,title:'the prompt that ate everything',route:'/lesson/2',block:'rule',unit:1},
+  {id:'boxes',n:3,title:'too many boxes',route:'/lesson/3',block:'llm',unit:1},
+  {id:'decide',n:4,title:'graph or llm?',route:'/lesson/4',block:'decision',unit:1},
+  {id:'api',n:5,title:'the api is down',route:'/lesson/5',block:'fallback',unit:2},
+  {id:'henry',n:6,title:'meet henry',route:'/lesson/6',block:'approval',unit:3},
+  {id:'studio',n:7,title:'flow studio',route:'/flow-studio',unit:4,big:true},
+  {id:'job',n:8,title:'the job',route:'/job',unit:4}
+];
+
+export const sideStops:SideStop[]=[
+  {id:'orb',title:'bonus: the orb',route:'/orb',after:'studio',kind:'chest',note:'optional'},
+  {id:'redesign',title:'a redesign idea',route:'/redesign',after:'studio',kind:'idea',note:'optional'}
+];
+
+export const stopByRoute=(path:string)=>stops.find(s=>s.route===path);
+export const stopById=(id:StopId)=>stops.find(s=>s.id===id)!;
+export const nextStop=(id:StopId)=>stops[stops.findIndex(s=>s.id===id)+1];
+
+export const journeyCopy={
+  eyebrow:'your first week building voice agents',
+  title:'the path',
+  sub:'8 quick steps. about 2 minutes.',
+  start:'start here →',
+  continueAt:(t:string)=>`next up: ${t} →`,
+  allDone:'all done. thanks for clicking through.',
+  bubbleStart:'start',
+  bubbleAgain:'replay',
+  jumpTitle:'jump ahead?',
+  jumpBody:'you can. the earlier lessons are quick though.',
+  jumpYes:'yes, jump',
+  jumpNo:'stay here',
+  big:'main thing',
+  unitLabel:(n:number)=>`unit ${n}`,
+  doneLabel:'done',
+  lockedLabel:'not yet',
+  currentLabel:'up next'
+};
