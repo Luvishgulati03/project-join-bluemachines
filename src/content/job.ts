@@ -17,7 +17,7 @@ export const jobCopy={
 
 export type JobCard={title:string;role:string;when:string;lines:string[];link?:{label:string;href:string}};
 export const jobCards:JobCard[]=[
-  {title:'pink unicorn algorithms',role:'software developer',when:'sep 2025 – present',lines:['ive built and deployed custom voice ai agents for client workflows on getvocal.ai: dialogue flows, prompt architecture, intent handling.','i also build products here: carbonnex (esg compliance), rapidero (a logistics platform) and risk ai council.']},
+  {title:'pink unicorn algorithms',role:'software developer',when:'sep 2025 – present',lines:['built and deployed custom voice ai agents for client workflows on getvocal.ai (past work, not what im on now): dialogue flows, prompt architecture, intent handling.','i also build products here: carbonnex (esg compliance), rapidero (a logistics platform) and risk ai council.']},
   {title:'henry',role:'personal work automation agent',when:'built by me',lines:['reviews code changes, drafts slack replies and emails in my voice, and handles stand-up updates, task tracking and follow-ups. it talks to me over telegram, and you can talk to it by voice.'],link:{label:'henry.luvishgulati.com ↗',href:'https://henry.luvishgulati.com'}},
   {title:'kelly',role:'local voice ai + agent assistant',when:'side project',lines:["runs locally for an electrical shop's catalogue and quotation work. rag, memory and approval gates."]},
   {title:'growthx',role:'software engineering intern',when:'jun – sep 2025',lines:['designed and shipped the notification system for a slack-like community app (react native/expo, next.js, convex, fcm).','automated notification qa with an adb test framework that covers 53 of 57 scenarios.']},

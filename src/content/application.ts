@@ -3,7 +3,7 @@ export const appHeader={
   eyebrow:'my application',
   title:'why im writing to blue machines',
   lines:[
-    "at pink unicorn ive built voice agents for clients on getvocal's platform. then i went through everything blue machines shows publicly.",
+    "at pink unicorn i built voice agents for clients on getvocal's platform. im not working on getvocal now, but thats where i learned this. then i went through everything blue machines shows publicly.",
     "here's what i think is different about you, how your products fit together, and where i think i'd be useful."
   ],
   source:"everything here comes from bluemachines.ai and getvocal.ai's public sites (checked 1 dec 2026). nothing from client work."

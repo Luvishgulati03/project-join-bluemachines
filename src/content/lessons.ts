@@ -64,7 +64,7 @@ export const promptWall={
 
 export const getvocalStrip={
   title:'what this looked like at work',
-  intro:"at pink unicorn ive built and deployed custom voice ai agents for client workflows, on getvocal.ai's platform. i didnt build getvocal. things i worked with:",
+  intro:"at pink unicorn i built and deployed custom voice ai agents for client workflows, on getvocal.ai's platform. thats past work, im not on getvocal now, and i didnt build getvocal. things i worked with:",
   items:['building conversation graphs','openers','nodes and edges','follow-up questions','instructions and llm context','variables and conditions','llm nodes with goals','action nodes and integrations','telephony and whatsapp','changing voices and speech-to-text settings','translating agents','testing graphs'],
   note:"simplified from the kind of workflows i worked with. not getvocal's architecture."
 };

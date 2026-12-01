@@ -1,7 +1,7 @@
 // Keep outbound destinations here. Replace only after verifying the destination.
 export const links={
   email:'mailto:Gulatiluvish@gmail.com?subject=One%20problem%20for%20Luvish',
-  resume:'https://luvishgulati.com/assets/Luvish_Gulati_Resume.pdf',
+  resume:'./Luvish_Gulati_Resume.pdf',
   github:'https://github.com/Luvishgulati03',
   portfolio:'https://luvishgulati.com',
   henryTalk:'https://henry.luvishgulati.com/public/talk',

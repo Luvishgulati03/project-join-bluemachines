@@ -2,7 +2,7 @@ export const site={
   brandLine:'an application that got out of hand',
   skip:'skip to my application →',
   progressLabel:(done:number,total:number)=>`${done} / ${total}`,
-  footer:"unofficial concept by luvish gulati. built from public blue machines info and my own work on getvocal's platform. not affiliated with blue machines.",
+  footer:"unofficial concept by luvish gulati. built from public blue machines info and my past work on getvocal's platform. not affiliated with blue machines.",
   resetProgress:'reset my progress',
   henryButton:'talk to henry',
   loading:'loading…'
