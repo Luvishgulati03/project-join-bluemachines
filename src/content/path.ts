@@ -47,6 +47,6 @@ export const journeyCopy={
   big:'main thing',
   unitLabel:(n:number)=>`unit ${n}`,
   doneLabel:'done',
-  lockedLabel:'not yet',
+  lockedLabel:'open',
   currentLabel:'up next'
 };

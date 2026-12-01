@@ -85,7 +85,7 @@ function PathCanvas({layout,completed,currentIndex,guideAt,seen,reduce,onLocked,
       <span>{c.unitLabel(u.n)}</span><strong>{u.title}</strong>
     </motion.div>)}
     {layout.main.map(m=>{
-      const done=completed.includes(m.stop.id),isCurrent=m.i===currentIndex,locked=!done&&!isCurrent;
+      const done=completed.includes(m.stop.id),isCurrent=m.i===currentIndex,locked=false;// every stop is open; the path only suggests an order
       const Icon=icons[m.stop.id];
       const status=done?c.doneLabel:isCurrent?c.currentLabel:c.lockedLabel;
       const cls=`path-node ${done?'done':''} ${isCurrent?'current':''} ${locked?'locked':''} ${m.stop.big?'big':''}`;
