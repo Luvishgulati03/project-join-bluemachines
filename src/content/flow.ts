@@ -1,6 +1,4 @@
-import type {BlockId} from './blocks';
-
-export type FlowData={title:string;category:string;detail:string;why:string;block?:BlockId};
+export type FlowData={title:string;category:string;detail:string;why:string};
 export type Step={id:string;speaker:'customer'|'agent'|'system';line:string;variables?:Record<string,string>;outcome?:string;fail?:boolean};
 
 export const flowCopy={
@@ -17,15 +15,12 @@ export const flowCopy={
   reset:'reset',
   run:'run sample call',
   restart:'restart call',
-  libraryTitle:'blocks',
-  libraryCollected:'you collected these',
-  libraryRest:'the rest of the graph',
-  collectedTag:'yours',
-  libraryHint:'tap a block to see why its there.',
+  libraryTitle:'steps',
+  libraryHint:'tap a step to see why its there.',
   canvasNote:'drag to look around · scroll to zoom · tap a node',
   canvasLabel:'sample voice agent graph for order support',
   inspector:'inspector',
-  inspectorWhy:'why this block exists',
+  inspectorWhy:'why this step exists',
   inspectorSmall:'concept only. no real calls, apis or customer data.',
   closeInspector:'close inspector',
   simEyebrow:'watch it run',
@@ -43,7 +38,7 @@ export const flowCopy={
   stepTwo:'now switch on crm failure and run it again.',
   orb:'bonus: open the orb',
   redesign:'a redesign idea',
-  job:'the job',
+  job:'now my application',
   failedTag:' · failed',
   timeoutTag:' · ✕ timeout',
   learned:'when the crm went down, the bot said so and handed off. it didnt make up a status.'
@@ -51,13 +46,13 @@ export const flowCopy={
 
 export const definitions:Record<string,FlowData>={
   inbound:{title:'incoming call',category:'trigger',detail:'a customer calls about a missing order.',why:'every call starts somewhere you can see.'},
-  greet:{title:'greet + consent',category:'voice',detail:'the bot introduces itself and asks if they want help with an order.',why:'speech in, speech out. the voice block from lesson 1.',block:'voice'},
-  collect:{title:'understand the issue',category:'llm step',detail:'get the order id and what went wrong. the chat can wander, but the fields it needs are fixed.',why:'it talks freely, but it cant decide whether to show account data.',block:'llm'},
-  verify:{title:'verify order',category:'rule',detail:'a fixed check before anything about the order is read out.',why:'a hard rule you can point at. not a line buried in a prompt.',block:'rule'},
-  fetch:{title:'look up order',category:'tool',detail:'ask the order system for the status. success and failure go different ways.',why:'the status comes from the system, not from the model guessing.',block:'decision'},
-  explain:{title:'explain status',category:'voice',detail:'turn the order data into a plain answer.',why:'same voice block, different job.',block:'voice'},
-  failure:{title:'service unavailable',category:'fallback',detail:'if the lookup fails, dont make anything up. log it and offer a next step.',why:'if the api is down, the bot should say so. not guess.',block:'fallback'},
-  handoff:{title:'human follow-up',category:'handoff',detail:'queue a follow-up with everything collected so a person can pick it up.',why:'a human takes it from here, with the context already filled in.',block:'approval'},
+  greet:{title:'greet + consent',category:'voice',detail:'the bot introduces itself and asks if they want help with an order.',why:'speech in, speech out. the voice step from lesson 1.'},
+  collect:{title:'understand the issue',category:'llm step',detail:'get the order id and what went wrong. the chat can wander, but the fields it needs are fixed.',why:'it talks freely, but it cant decide whether to show account data.'},
+  verify:{title:'verify order',category:'rule',detail:'a fixed check before anything about the order is read out.',why:'a hard rule you can point at. not a line buried in a prompt.'},
+  fetch:{title:'look up order',category:'tool',detail:'ask the order system for the status. success and failure go different ways.',why:'the status comes from the system, not from the model guessing.'},
+  explain:{title:'explain status',category:'voice',detail:'turn the order data into a plain answer.',why:'same voice step, different job.'},
+  failure:{title:'service unavailable',category:'fallback',detail:'if the lookup fails, dont make anything up. log it and offer a next step.',why:'if the api is down, the bot should say so. not guess.'},
+  handoff:{title:'human follow-up',category:'handoff',detail:'queue a follow-up with everything collected so a person can pick it up.',why:'a human takes it from here, with the context already filled in.'},
   close:{title:'confirm + close',category:'end',detail:'confirm the next step and end the call.',why:'the call ends on purpose, not by accident.'}
 };
 

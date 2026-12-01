@@ -1,14 +1,14 @@
 import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'react';
 import {Link,useNavigate} from 'react-router-dom';
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
-import {Bot,Boxes,Briefcase,Check,Gift,GitBranch,Lightbulb,Lock,Phone,ScrollText,ServerCrash,Star} from 'lucide-react';
+import {Bot,Boxes,FileText,Check,Gift,GitBranch,Lightbulb,Lock,Phone,ScrollText,ServerCrash,Star} from 'lucide-react';
 import Guide from '../../components/avatar/Guide';
 import {journeyCopy as c,stops,type StopId} from '../../content/path';
 import {useProgress} from '../../state/useProgress';
 import {SEEN_KEY,readJson,writeJson} from '../../state/storage';
 import {computeLayout,curve,type PathLayout,type PlacedStop} from './layout';
 
-const icons:Record<StopId,typeof Phone>={call:Phone,prompt:ScrollText,boxes:Boxes,decide:GitBranch,api:ServerCrash,henry:Bot,studio:Star,job:Briefcase};
+const icons:Record<StopId,typeof Phone>={call:Phone,prompt:ScrollText,boxes:Boxes,decide:GitBranch,api:ServerCrash,henry:Bot,studio:Star,app:FileText};
 type Seen={lit:number[];at:number};
 
 export default function PathMap(){
@@ -52,7 +52,7 @@ export default function PathMap(){
       <p className="eyebrow">{c.eyebrow}</p>
       <h1>{c.title}</h1>
       <p className="journey-sub">{c.sub}</p>
-      {current?<Link className="btn primary" to={current.route}>{currentIndex===0?c.start:c.continueAt(current.title)}</Link>:<p className="journey-done">{c.allDone}</p>}
+      {current?<Link className="btn primary" to={current.route}>{currentIndex===0?c.start:current.id==='app'?c.toApplication:c.continueAt(current.title)}</Link>:<><p className="journey-done">{c.allDone}</p><Link className="btn primary" to="/application">{c.toApplication}</Link></>}
     </header>
     <div className="path-wrap" ref={wrap} style={{height:layout?.height??900}}>
       {layout&&<PathCanvas layout={layout} completed={completed} currentIndex={currentIndex} guideAt={guideAt} seen={seen} reduce={!!reduce} onLocked={setConfirm} confirm={confirm} onConfirm={(id)=>{setConfirm(null);navigate(stops.find(s=>s.id===id)!.route)}} onCancel={()=>setConfirm(null)}/>}

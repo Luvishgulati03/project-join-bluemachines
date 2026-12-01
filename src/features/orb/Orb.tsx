@@ -86,6 +86,6 @@ export default function Orb(){
       </div>
     </LayoutGroup>
     <p className="orb-note">{c.note}</p>
-    <div className="orb-next"><Link className="btn secondary" to="/redesign">{c.next}</Link><Link className="text-link" to="/job">{c.job}</Link></div>
+    <div className="orb-next"><Link className="btn secondary" to="/redesign">{c.next}</Link><Link className="text-link" to="/application">{c.job}</Link></div>
   </main>;
 }

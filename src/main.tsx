@@ -6,6 +6,7 @@ import '@fontsource-variable/space-grotesk';
 import '@xyflow/react/dist/style.css';
 import './styles/tokens.css';
 import './styles/app.css';
+import './styles/mock.css';
 import App from './App';
 import ProgressProvider from './state/ProgressProvider';
 

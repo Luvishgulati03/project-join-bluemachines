@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {motion} from 'framer-motion';
+import {Link} from 'react-router-dom';
 import {Mail} from 'lucide-react';
 import HenryFace from '../../components/avatar/HenryFace';
 import LessonShell from '../../components/lesson/LessonShell';
@@ -11,7 +12,7 @@ import {stopById} from '../../content/path';
 import ChoiceList from './ChoiceList';
 
 export default function MeetHenry(){
-  return <LessonShell stop={stopById('henry')} title={c.title} guide={c.guide} guideState="pointing" learned={c.learned} extra={<div className="henry-extra"><TalkToHenryButton big/><small>{c.talkNote}</small></div>}>
+  return <LessonShell stop={stopById('henry')} title={c.title} guide={c.guide} guideState="pointing" learned={c.learned} extra={<div className="henry-extra"><TalkToHenryButton big/><small>{c.talkNote}</small></div>} secondary={<Link className="text-link" to="/application">{c.toApplication}</Link>}>
     {(finish)=><Stage finish={finish}/>}
   </LessonShell>;
 }

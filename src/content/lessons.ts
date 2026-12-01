@@ -148,5 +148,6 @@ export const meetHenry={
   ],
   right:'stage',
   learned:'the ai can write the email. a hard rule decides if it goes out. same idea as the graph.',
-  talkNote:'opens henry in a new tab. anyone can talk to it live.'
+  talkNote:'opens henry in a new tab. anyone can talk to it live.',
+  toApplication:'now my application →'
 };

@@ -2,7 +2,6 @@ import {lazy,Suspense,useEffect,useState} from 'react';
 import {Navigate,Route,Routes,useLocation,useParams} from 'react-router-dom';
 import {AnimatePresence,MotionConfig,motion} from 'framer-motion';
 import AmbientBackground from './components/layout/AmbientBackground';
-import BlocksTray from './components/layout/BlocksTray';
 import Footer from './components/layout/Footer';
 import HenryFloat from './components/layout/HenryFloat';
 import TopBar from './components/layout/TopBar';
@@ -15,8 +14,9 @@ import TooManyBoxes from './features/lessons/TooManyBoxes';
 import GraphOrLlm from './features/lessons/GraphOrLlm';
 import ApiDown from './features/lessons/ApiDown';
 import MeetHenry from './features/lessons/MeetHenry';
-import Job from './features/job/Job';
+import Application from './features/application/Application';
 import Redesign from './features/redesign/Redesign';
+import RedesignFull from './features/redesign/RedesignFull';
 
 const FlowStudio=lazy(()=>import('./features/flow-studio/FlowStudio'));
 const Orb=lazy(()=>import('./features/orb/Orb'));
@@ -28,7 +28,7 @@ function order(path:string){
   if(path==='/')return 0;
   if(path==='/journey')return 1;
   const m=path.match(/^\/lesson\/(\d)$/);if(m)return 1+Number(m[1]);
-  return({'/flow-studio':8,'/orb':9,'/redesign':10,'/job':11} as Record<string,number>)[path]??0;
+  return({'/flow-studio':8,'/orb':9,'/application':10,'/redesign':11,'/redesign/full':12} as Record<string,number>)[path]??0;
 }
 
 function Lesson(){
@@ -60,16 +60,17 @@ export default function App(){
               <Route path="/stage/:n" element={<LegacyStage/>}/>
               <Route path="/flow-studio" element={<Suspense fallback={<Loading/>}><FlowStudio/></Suspense>}/>
               <Route path="/orb" element={<Suspense fallback={<Loading/>}><Orb/></Suspense>}/>
+              <Route path="/application" element={<Application/>}/>
               <Route path="/redesign" element={<Redesign/>}/>
-              <Route path="/job" element={<Job/>}/>
-              <Route path="/me" element={<Navigate to="/job" replace/>}/>
+              <Route path="/redesign/full" element={<RedesignFull/>}/>
+              <Route path="/job" element={<Navigate to="/application" replace/>}/>
+              <Route path="/me" element={<Navigate to="/application" replace/>}/>
               <Route path="*" element={<Intro/>}/>
             </Routes>
           </motion.div>
         </AnimatePresence>
       </div>
       <Footer/>
-      <BlocksTray/>
       <HenryFloat/>
     </div>
   </MotionConfig>;

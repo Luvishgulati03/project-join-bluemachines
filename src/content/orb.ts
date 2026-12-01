@@ -22,7 +22,7 @@ export const orbCopy={
   note:'scripted and illustrative. no microphone, no ai, no server. the voice is your browsers built-in speech, if it has one. not a blue machines feature.',
   back:'back to the path',
   next:'a redesign idea →',
-  job:'the job →'
+  job:'my application →'
 };
 
 // col: 0..2, row: 0..n. the svg lays these out top to bottom.

@@ -13,6 +13,11 @@
   --edge:#3b5369;--edge-active:#71e4f2;--edge-fail:#ff7070;--edge-label:#a8bbca;--grid-dot:#244258;
   --orb-hi:#a6f5fb;--orb-mid:#237da9;--orb-deep:#102a53;--orb-glow:rgba(75,165,255,.4);
   --henry-skin:#f2c9a0;--henry-hair:#2b2340;
+  /* blue machines homepage mock only (from their public site's look). used in mock.css and nowhere else. */
+  --bm-mock-bg:#ffffff;--bm-mock-text:#0a0a0a;--bm-mock-navy:rgb(22,40,58);--bm-mock-ink:#111111;--bm-mock-grey:#fafafa;
+  --bm-mock-border:#e5e5e5;--bm-mock-muted:#5b5b5b;--bm-mock-on-dark:#ffffff;--bm-mock-on-dark-muted:rgba(255,255,255,.68);--bm-mock-on-dark-line:rgba(255,255,255,.18);
+  --bm-mock-strip-bg:#fff4d6;--bm-mock-strip-text:#5a3d00;--bm-mock-marker:#f2bb64;--bm-mock-marker-text:#07111f;--bm-mock-shadow:rgba(10,10,10,.08);
+  --bm-mock-font:'Inter Variable',sans-serif;
   --display:'Space Grotesk Variable',sans-serif;--body:'Inter Variable',sans-serif
 }
 *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.55;overflow-x:hidden}button,input{font:inherit}a{color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}::selection{background:var(--cyan);color:var(--bg)}

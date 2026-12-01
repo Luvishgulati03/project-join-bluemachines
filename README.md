@@ -13,13 +13,13 @@ Open the local URL printed by Vite, or visit the [published experience](https://
 
 ## What to try
 
-1. Start at the intro and follow the path: six short lessons, each with one interaction and an earned block.
-2. Blocks collect in the tray at the bottom and persist in local storage. "skip to the end" pre-fills them and opens Flow Studio.
+1. The intro offers two ways in: "skip to my application" (the main page, `#/application`) or an optional 8-step path that shows how a voice agent works.
+2. `#/application` compares Blue Machines and GetVocal, explains the six products in plain words, and lists where Luvish would help.
 3. In Flow Studio, run the sample call, then switch on CRM failure and run it again. The trace hands off instead of inventing an order status.
-4. Optional side stops: the Orb (scripted, browser speech only) and a redesign idea page.
-5. The job page has the CTA and links. The floating "talk to henry" button opens Henry in a new tab.
+4. `#/redesign` shows a clearly-labelled concept mock of an improved bluemachines.ai homepage, with six numbered notes. `#/redesign/full` shows the mock full size.
+5. The floating "talk to henry" button opens Henry in a new tab. The Orb is an optional scripted voice page.
 
-All sample calls, variables, outcomes and UI data are illustrative. Nothing is sent to a remote service.
+All sample calls, variables, outcomes and UI data are illustrative. Nothing is sent to a remote service. Journey progress is stored in local storage.
 
 ## Edit the content
 
@@ -27,16 +27,17 @@ All copy lives in `src/content/`:
 
 - `site.ts` intro, top bar, footer
 - `path.ts` units, stops, path labels
-- `blocks.ts` earned blocks
 - `lessons.ts` lesson copy, prompt wall, quiz questions, GetVocal strip
 - `henry.ts` facts about Henry
 - `flow.ts` Flow Studio graph, sample calls, explanations
 - `orb.ts` orb prompts, scripted replies and workflows
-- `job.ts` final page and cards
-- `redesign.ts` redesign idea page (placeholder content)
+- `application.ts` application page and intro choice copy
+- `job.ts` experience cards and contact labels
+- `redesign.ts` redesign notes
+- `mock.ts` the homepage mock (public facts only)
 - `links.ts` outbound URLs
 
-Colours live only in `src/styles/tokens.css`. Before sharing, verify the résumé URL and all personal claims against the latest résumé. Do not put client data, credentials, or unapproved company material in this repository.
+Colours live only in `src/styles/tokens.css`; the mock's palette uses the `--bm-mock-*` tokens. Before sharing, verify the résumé URL and all personal claims against the latest résumé. Do not put client data, credentials, or unapproved company material in this repository.
 
 ## GitHub Pages
 

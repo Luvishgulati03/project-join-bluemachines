@@ -4,19 +4,17 @@ import {AnimatePresence,motion} from 'framer-motion';
 import {ReactFlow,Background,Controls,Handle,MarkerType,Position,type Node,type Edge,type NodeProps} from '@xyflow/react';
 import {ArrowLeft,ArrowRight,Check,Play,RotateCcw,TriangleAlert,X} from 'lucide-react';
 import LessonComplete from '../../components/lesson/LessonComplete';
-import BlockIcon from '../../components/ui/BlockIcon';
 import {broken,definitions,flowCopy as c,happy,pairs,positions,type FlowData,type Step} from '../../content/flow';
 import {useProgress} from '../../state/useProgress';
 import PulseEdge,{type PulseData} from './PulseEdge';
 
-type CardData=FlowData&{failing:boolean;earned:boolean};
+type CardData=FlowData&{failing:boolean};
 const catClass=(cat:string)=>`cat-${cat.replace(' ','-')}`;
 
 function FlowCard({data,selected}:NodeProps<Node<CardData>>){
   return <div className={`flow-card ${selected?'selected':''} ${catClass(data.category)} ${data.failing?'failing':''}`}>
     <Handle type="target" position={Position.Left}/>
     <span>{data.category}{data.failing&&c.timeoutTag}</span><strong>{data.title}</strong>
-    {data.earned&&data.block&&<em className="flow-card-earned" title={c.collectedTag}><BlockIcon id={data.block} size={11}/></em>}
     <Handle type="source" position={Position.Right}/>
   </div>;
 }
@@ -24,7 +22,7 @@ const nodeTypes={card:FlowCard};
 const edgeTypes={pulse:PulseEdge};
 
 export default function FlowStudio(){
-  const {blocks,complete,completed}=useProgress();
+  const {complete,completed}=useProgress();
   const [selected,setSelected]=useState('collect');
   const [active,setActive]=useState('');
   const [mode,setMode]=useState<'idle'|'running'|'done'>('idle');
@@ -38,7 +36,7 @@ export default function FlowStudio(){
   const failing=trace.some(s=>s.fail);
   const latest=trace.at(-1);
 
-  const nodes=useMemo<Node<CardData>[]>(()=>Object.entries(definitions).map(([id,data])=>({id,type:'card',position:positions[id],data:{...data,failing:failing&&(id==='fetch'),earned:!!data.block&&blocks.includes(data.block)},className:`${active===id?'is-active':''} ${failing&&active===id&&(id==='fetch'||id==='failure')?'is-failing':''}`})),[active,failing,blocks]);
+  const nodes=useMemo<Node<CardData>[]>(()=>Object.entries(definitions).map(([id,data])=>({id,type:'card',position:positions[id],data:{...data,failing:failing&&(id==='fetch')},className:`${active===id?'is-active':''} ${failing&&active===id&&(id==='fetch'||id==='failure')?'is-failing':''}`})),[active,failing]);
   const edges=useMemo<Edge<PulseData>[]>(()=>pairs.map(([source,target,label])=>{
     const on=active===target;
     const failEdge=on&&target==='failure';
@@ -61,12 +59,9 @@ export default function FlowStudio(){
   }
   const variables=Object.assign({},...trace.map(step=>step.variables||{})) as Record<string,string>;
   const entries=Object.entries(definitions);
-  const collected=entries.filter(([,d])=>d.block&&blocks.includes(d.block));
-  const rest=entries.filter(([,d])=>!(d.block&&blocks.includes(d.block)));
-  const libItem=([id,data]:[string,FlowData],earned:boolean)=><motion.button key={id} layout className={`library-block ${selected===id?'chosen':''} ${earned?'earned':''}`} onClick={()=>{setSelected(id);setMobileInspector(true)}}>
+  const libItem=([id,data]:[string,FlowData])=><motion.button key={id} className={`library-block ${selected===id?'chosen':''}`} onClick={()=>{setSelected(id);setMobileInspector(true)}} whileHover={{x:3}}>
     <span className={`block-dot ${catClass(data.category)}`}/>
     <span>{data.title}<small>{data.category}</small></span>
-    {earned&&<span className="earned-tag">{c.collectedTag}</span>}
   </motion.button>;
   const def=definitions[selected];
 
@@ -89,8 +84,7 @@ export default function FlowStudio(){
     <div className="studio-grid">
       <aside className="studio-library">
         <h2>{c.libraryTitle}</h2><p>{c.libraryHint}</p>
-        {collected.length>0&&<><h3 className="lib-sub">{c.libraryCollected}</h3>{collected.map(e=>libItem(e,true))}<h3 className="lib-sub">{c.libraryRest}</h3></>}
-        {rest.map(e=>libItem(e,false))}
+        {entries.map(libItem)}
       </aside>
       <div className="flow-canvas" aria-label={c.canvasLabel}>
         <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} onNodeClick={(_,node)=>{setSelected(node.id);setMobileInspector(true)}} fitView fitViewOptions={{padding:.08,minZoom:.44,maxZoom:1.2}} minZoom={.35} maxZoom={1.5} proOptions={{hideAttribution:true}} nodesDraggable={false} nodesConnectable={false} elementsSelectable>
@@ -104,7 +98,6 @@ export default function FlowStudio(){
         <p className="eyebrow">{c.inspector} / {selected}</p>
         <motion.div key={selected} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:.18}}>
           <h2>{def.title}</h2><span className="inspector-kind">{def.category}</span>
-          {def.block&&blocks.includes(def.block)&&<span className="inspector-earned"><BlockIcon id={def.block} size={12}/> {c.collectedTag}</span>}
           <p>{def.detail}</p>
           <div className="inspector-boundary"><strong>{c.inspectorWhy}</strong><span>{def.why}</span></div>
         </motion.div>
@@ -117,9 +110,9 @@ export default function FlowStudio(){
         <div className="sim-panel"><h3>{c.traceTitle}</h3>{trace.length===0?<div className="empty-state">{c.traceEmpty}</div>:<ol className="trace-list">{trace.map((step,i)=><motion.li key={`${step.id}-${i}`} className={`trace-${step.speaker} ${step.fail?'trace-fail':''}`} initial={{opacity:0,x:-10}} animate={{opacity:1,x:0}}><span className="trace-number">{String(i+1).padStart(2,'0')}</span><div><small>{step.id} / {step.speaker}{step.fail&&c.failedTag}</small><p>{step.line}</p></div>{i===trace.length-1&&<Check size={15}/>}</motion.li>)}</ol>}</div>
         <div className="sim-panel"><h3>{c.stateTitle}</h3>{Object.keys(variables).length===0?<div className="empty-state">{c.stateEmpty}</div>:<dl className="state-list">{Object.entries(variables).map(([key,value])=><motion.div key={key} initial={{opacity:0,y:4}} animate={{opacity:1,y:0}}><dt>{key.replace('_',' ')}</dt><dd>{value}</dd></motion.div>)}</dl>}<div className={`outcome-box ${failureMode?'warning':''}`}><strong>{c.outcome}</strong><span>{latest?.outcome||c.outcomeWaiting}</span></div><p className="sim-disclaimer">{c.disclaimer}</p></div>
       </div>
-      {lessonDone&&<LessonComplete learned={c.learned} continueTo="/job" continueLabel={c.job} secondary={<><Link className="text-link" to="/orb">{c.orb}</Link><Link className="text-link" to="/redesign">{c.redesign}</Link></>}/>}
+      {lessonDone&&<LessonComplete learned={c.learned} continueTo="/application" continueLabel={c.job} secondary={<><Link className="text-link" to="/orb">{c.orb}</Link><Link className="text-link" to="/redesign">{c.redesign}</Link></>}/>}
       {!lessonDone&&<div className="studio-next">
-        <Link className={completed.includes('studio')?'btn primary':'btn secondary'} to="/job">{c.job} <ArrowRight size={16}/></Link>
+        <Link className={completed.includes('studio')?'btn primary':'btn secondary'} to="/application">{c.job} <ArrowRight size={16}/></Link>
         <Link className="text-link" to="/orb">{c.orb}</Link>
         <Link className="text-link" to="/redesign">{c.redesign}</Link>
       </div>}
