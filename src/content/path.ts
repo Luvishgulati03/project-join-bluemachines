@@ -1,5 +1,5 @@
 export type StopId='call'|'prompt'|'boxes'|'decide'|'api'|'henry'|'studio'|'app';
-export type Stop={id:StopId;n:number;title:string;route:string;unit:number;big?:boolean};
+export type Stop={finish?:boolean;id:StopId;n:number;title:string;route:string;unit:number;big?:boolean};
 export type SideStop={id:'orb'|'redesign';title:string;route:string;after:StopId;kind:'chest'|'idea';note:string};
 
 export const units=[
@@ -18,7 +18,7 @@ export const stops:Stop[]=[
   {id:'api',n:5,title:'the api is down',route:'/lesson/5',unit:2},
   {id:'henry',n:6,title:'meet henry',route:'/lesson/6',unit:3},
   {id:'studio',n:7,title:'flow studio',route:'/flow-studio',unit:4,big:true},
-  {id:'app',n:8,title:'my application',route:'/application',unit:5}
+  {id:'app',n:8,title:'my application',route:'/application',unit:5,finish:true}
 ];
 
 export const sideStops:SideStop[]=[
@@ -26,14 +26,17 @@ export const sideStops:SideStop[]=[
   {id:'redesign',title:'a redesign idea',route:'/redesign',after:'studio',kind:'idea',note:'optional'}
 ];
 
+// the game steps only. the application is where the path ends, not a step of it.
+export const gameStops=stops.filter(s=>s.id!=='app');
+
 export const stopByRoute=(path:string)=>stops.find(s=>s.route===path);
 export const stopById=(id:StopId)=>stops.find(s=>s.id===id)!;
 export const nextStop=(id:StopId)=>stops[stops.findIndex(s=>s.id===id)+1];
 
 export const journeyCopy={
-  eyebrow:'your first week building voice agents',
-  title:'the path',
-  sub:'8 quick steps. about 2 minutes.',
+  eyebrow:'voice ai agent breakdown',
+  title:'how a voice ai agent works',
+  sub:'7 quick steps, played as a game. about 2 minutes. you can skip to my application anytime.',
   start:'start here →',
   continueAt:(t:string)=>`next up: ${t} →`,
   allDone:'all done. thanks for clicking through.',
@@ -45,6 +48,7 @@ export const journeyCopy={
   jumpYes:'yes, jump',
   jumpNo:'stay here',
   big:'main thing',
+  finishLabel:'the end',
   unitLabel:(n:number)=>`unit ${n}`,
   doneLabel:'done',
   lockedLabel:'open',

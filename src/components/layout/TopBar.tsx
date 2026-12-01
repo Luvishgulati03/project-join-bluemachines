@@ -2,7 +2,7 @@ import {Link,useLocation} from 'react-router-dom';
 import {motion} from 'framer-motion';
 import {Check} from 'lucide-react';
 import {site} from '../../content/site';
-import {stopByRoute,stops} from '../../content/path';
+import {gameStops as stops,stopByRoute} from '../../content/path';
 import {useProgress} from '../../state/useProgress';
 
 // the top tracker: one dot per step. done dots are green, the page you're on glows,
@@ -10,7 +10,7 @@ import {useProgress} from '../../state/useProgress';
 export default function TopBar(){
   const {completed}=useProgress();
   const {pathname}=useLocation();
-  const current=stopByRoute(pathname);
+  const current=stopByRoute(pathname)?.id==='app'?undefined:stopByRoute(pathname);
   const total=stops.length,done=stops.filter(s=>completed.includes(s.id)).length;
   const onApp=pathname==='/application';
   const label=current?`${current.n}. ${current.title}`:site.progressLabel(done,total);

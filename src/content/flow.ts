@@ -3,7 +3,7 @@ export type Step={id:string;speaker:'customer'|'agent'|'system';line:string;vari
 
 export const flowCopy={
   back:'back to the path',
-  eyebrow:'lesson 7 of 8 · the main thing',
+  eyebrow:'step 7 of 7 · the main thing',
   title:'flow studio',
   sub:'a pretend workspace for building and checking a voice agent. this is my idea, not a blue machines product or screenshot.',
   label:'clickable concept · sample data',
