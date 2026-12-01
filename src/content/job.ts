@@ -3,8 +3,8 @@ export const jobCopy={
   eyebrow:'lesson 8 of 8 · oh right, the job',
   title:'this was supposed to be a job application.',
   lines:[
-    "most of what you just clicked through is stuff i deal with when i build voice agents. i'd like to do it with you.",
-    'im not going to pretend ive spent 5 years doing this. i havent. but ive built and shipped voice agents for client workflows, and i build agents for myself too.'
+    "most of what you just clicked through is stuff i deal with when i build voice agents. i'd like to do it as part of the blue machines team.",
+    'im not going to pretend ive spent 5 years doing this. i havent. but ive built and shipped voice agents for client workflows, and i build my own agents too.'
   ],
   cta:'give me a problem →',
   resume:'resume ↗',

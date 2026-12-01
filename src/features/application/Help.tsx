@@ -15,8 +15,6 @@ export default function Help(){
         <p>{card.done}</p>
       </motion.li>)}
     </ul>
-    <h3 className="week-title">{c.weekTitle}</h3>
-    <ol className="week-list">{c.week.map((w,i)=><motion.li key={w} initial={{opacity:0,x:-12}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{delay:i*.08}}><span>{i+1}</span>{w}</motion.li>)}</ol>
     <p className="app-closing">{c.closing}</p>
   </section>;
 }

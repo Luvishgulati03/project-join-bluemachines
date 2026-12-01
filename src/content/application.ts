@@ -4,7 +4,7 @@ export const appHeader={
   title:'why im writing to blue machines',
   lines:[
     "at pink unicorn i built voice agents for clients on getvocal's platform. im not working on getvocal now, but thats where i learned this. then i went through everything blue machines shows publicly.",
-    "here's what i think is different about you, how your products fit together, and where i think i'd be useful."
+    "here's what i think is different about you, how your products fit together, and what ive already built that's close to your work."
   ],
   source:"everything here comes from bluemachines.ai and getvocal.ai's public sites (checked 1 dec 2026). nothing from client work."
 };
@@ -23,7 +23,7 @@ export const compare={
     {label:'beyond the call',getvocal:'focused on customer conversations and their handoffs',blue:'back-office agents (documents, crm updates), customer digital twins (intuition), ask-your-data (cortex), and your own model serving'},
     {label:"where it's strongest",getvocal:'built with europe in mind: eu ai act, eu hosting, telcos like deutsche telekom and movistar',blue:'india: hinglish and code-mixed speech, pincodes and ids, banks and lenders like muthoot finance and aditya birla capital, sebi guidelines'}
   ] as CompareRow[],
-  takeaway:"getvocal sells a very well-governed agent. blue machines sells the whole path from first call to running the business on ai. that second one is a much bigger problem, and its the one i'd rather work on."
+  takeaway:"getvocal sells a very well-governed agent. blue machines sells the whole path from first call to running the business on ai. that second one is a much bigger problem to solve."
 };
 
 export type Product={id:string;name:string;plain:string;fit:string;built?:boolean};
@@ -34,7 +34,7 @@ export const products={
   builtTag:'this is what ive built',
   items:[
     {id:'agents',name:'agents',built:true,plain:'talk to customers and do the work behind the call. three kinds: conversational (voice, whatsapp, chat, email), back-office (read documents, check them, update the crm, wait for approval) and assist (score calls, help a human agent live).',fit:'this is exactly what ive built. dialogue flows, prompts, intents, fallbacks.'},
-    {id:'intuition',name:'intuition',plain:'a digital twin of each customer, so you can test an offer or the next step before you try it on the real person.',fit:"id want to learn this one. it's new to me."},
+    {id:'intuition',name:'intuition',plain:'a digital twin of each customer, so you can test an offer or the next step before you try it on the real person.',fit:"new to me. i havent built anything like it yet."},
     {id:'cortex',name:'cortex',plain:'ask a question about your conversations and data in plain language, get the evidence, and turn it into an action.',fit:'ive built rag over my own documents for henry, so the "find the evidence" part is familiar.'},
     {id:'inference',name:'inference cloud',plain:'serve open and custom models, route requests between them, protect data and control the bill.',fit:'mostly new to me. ive only routed between providers and model tiers in henry.'},
     {id:'systems',name:'ai systems',plain:'rebuild business software like crm and erp around ai.',fit:"ive built product modules end to end (rapidero's logistics platform, carbonnex's esg workflows), so i know what these systems look like from the inside."},
@@ -44,26 +44,19 @@ export const products={
 };
 
 export const help={
-  title:"how i'd help",
-  intro:'your homepage says it plainly: "we build with you", then "your team runs it". the first part is the fde job. this is what i\'d bring to it.',
-  needLabel:'your need',
-  doneLabel:'what ive done',
+  title:'the work, and where ive done it',
+  intro:"getting a voice agent live inside a big company isnt one skill. its building the agent, wiring it into their systems, keeping it honest, testing it, handling how people really talk, and working with the client's team. here's where ive done each.",
+  needLabel:'the work',
+  doneLabel:'where ive done it',
   cards:[
-    {need:"map a client's process into a working agent",done:'built and deployed voice agents for client workflows on getvocal: dialogue flows, prompt architecture, intent handling, working with the client directly.'},
-    {need:"decide what's a hard rule and what the llm handles",done:'built graph-based agents with llm steps on getvocal. the 4 questions in the journey are the kind of calls i made at work.'},
-    {need:'keep the numbers honest',done:'kelly keeps prices and discounts in code, never in the model, so the numbers cant be made up.'},
-    {need:'approvals and human control',done:'henry, my own agent, never sends an email or message without my approval. same idea as your approvals inside the workflow.'},
-    {need:'indian languages and messy speech',done:'kelly, a voice agent i built for a shop counter, talks in english, hindi, hinglish and roman hindi.'},
-    {need:'test before it ships',done:"at growthx i built an adb test framework that drives a real phone and covered 53 of 57 notification scenarios. i'd want the same for agents."}
+    {need:'build the agent end to end',done:"voice agents for client business workflows on getvocal's platform: conversation design, prompt architecture, intent handling. taken from the client's process to a live agent."},
+    {need:"wire it into the client's systems",done:"at growthx, one notification system across react native, next.js, convex, backend services and firebase. at pink unicorn, rapidero's core modules: contracts, consignments, invoicing, zone-based pricing."},
+    {need:'keep it from making things up',done:'kelly answers from the real catalogue with rag and does pricing in code, never in the model. henry never sends an email or message without my approval.'},
+    {need:'test it and find what broke',done:'at growthx i built an adb framework that drives a real phone and checks push vs. silence against the os. 53 of 57 scenarios covered, saved about 2 days of qa.'},
+    {need:'hindi, hinglish and messy speech',done:'kelly, a voice agent i built for a shop counter, handles english, hindi, hinglish and roman hindi.'},
+    {need:"work with the client's team",done:'at growthx i worked directly with the founders on priorities, requirements and launch, and tracked features with mixpanel. at pink unicorn, agents built for real client workflows.'}
   ],
-  weekTitle:"what i'd do in my first weeks",
-  week:[
-    'sit with one client team and write down the process as it really happens, not as the sop says',
-    'turn it into a workflow: hard rules as steps, conversations as llm goals, every system call with a fallback',
-    'test it on past calls before it talks to anyone real',
-    'go live small, read the transcripts every day, fix what breaks'
-  ],
-  closing:"im not going to pretend ive done this for 5 years. but ive done a version of this job, on a smaller stack, for real clients."
+  closing:"thats the short version. i'd rather go deeper on any of it over a call."
 };
 
 export const appLinks={
