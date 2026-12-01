@@ -94,7 +94,7 @@ function PathCanvas({layout,completed,currentIndex,guideAt,seen,reduce,onLocked,
           {done?<Check size={m.stop.big?34:26} strokeWidth={3}/>:<Icon size={m.stop.big?32:24}/>}
           {locked&&<span className="node-lock"><Lock size={11}/></span>}
         </motion.span>
-        <span className={`node-label at-${m.label.side}`} style={{width:m.label.w}}><small>{m.stop.finish?c.finishLabel:<>{m.stop.big?c.big:`${m.stop.n}`} · {status}</>}</small>{m.stop.title}</span>
+        <span className={`node-label at-${m.label.side}`} style={{width:m.label.w}}><small>{m.stop.big?c.big:`${m.stop.n}`} · {status}</small>{m.stop.title}</span>
       </>;
       return <motion.div key={m.stop.id} className={`path-node-wrap ${confirm===m.stop.id?'has-confirm':''}`} data-stop={m.stop.id} style={{left:m.p.x,top:m.p.y,'--size':`${m.size}px`} as CSSProperties} initial={{scale:0,opacity:0}} animate={{scale:1,opacity:1}} transition={{type:'spring',stiffness:420,damping:22,delay:reduce?0:.04*m.i}}>
         {isCurrent&&<span className="start-bubble-pos" aria-hidden="true"><motion.span className="start-bubble" initial={{opacity:0,y:6}} animate={reduce?{opacity:1,y:0}:{opacity:1,y:[0,-4,0]}} transition={{y:{duration:1.1,repeat:Infinity},opacity:{delay:.4}}}>{c.bubbleStart}</motion.span></span>}

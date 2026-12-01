@@ -1,3 +1,4 @@
+import {useEffect} from 'react';
 import {Link} from 'react-router-dom';
 import {motion} from 'framer-motion';
 import {Lightbulb,Star} from 'lucide-react';
@@ -5,6 +6,7 @@ import TalkToHenryButton from '../../components/ui/TalkToHenryButton';
 import {appHeader as h,appLinks as l} from '../../content/application';
 import {jobCards,jobCopy} from '../../content/job';
 import {links} from '../../content/links';
+import {useProgress} from '../../state/useProgress';
 import Compare from './Compare';
 import Help from './Help';
 import Products from './Products';
@@ -19,6 +21,8 @@ function Cta(){
 }
 
 export default function Application(){
+  const {complete}=useProgress();
+  useEffect(()=>{complete('app')},[complete]);
   return <main className="app-page">
     <header className="app-header">
       <p className="eyebrow">{h.eyebrow}</p>

@@ -69,7 +69,7 @@ export const appLinks={
 export const introChoice={
   primary:'skip to my application →',
   primarySub:'why im writing to blue machines',
-  secondary:'or play the voice ai agent breakdown first · a 7-step game, ~2 min',
+  secondary:'or play the voice ai agent breakdown first · an 8-step game, ~2 min',
   henryTitle:'want a conversation instead?',
   henryBody:'henry is my ai twin. ask it anything about me.'
 };

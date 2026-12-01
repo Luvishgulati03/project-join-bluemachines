@@ -2,7 +2,7 @@
 
 export const lessonShell={
   unit:(n:number)=>`unit ${n}`,
-  lesson:(n:number)=>`step ${n} of 7`,
+  lesson:(n:number)=>`step ${n} of 8`,
   back:'back to the path',
   replayTag:'already done. replay as much as you like.',
   completeEyebrow:'lesson complete',
