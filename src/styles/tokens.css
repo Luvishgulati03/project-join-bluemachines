@@ -14,10 +14,15 @@
   --orb-hi:#a6f5fb;--orb-mid:#237da9;--orb-deep:#102a53;--orb-glow:rgba(75,165,255,.4);
   --henry-skin:#f2c9a0;--henry-hair:#2b2340;
   /* blue machines homepage mock only (from their public site's look). used in mock.css and nowhere else. */
-  --bm-mock-bg:#ffffff;--bm-mock-text:#0a0a0a;--bm-mock-navy:rgb(22,40,58);--bm-mock-ink:#111111;--bm-mock-grey:#fafafa;
-  --bm-mock-border:#e5e5e5;--bm-mock-muted:#5b5b5b;--bm-mock-on-dark:#ffffff;--bm-mock-on-dark-muted:rgba(255,255,255,.68);--bm-mock-on-dark-line:rgba(255,255,255,.18);
-  --bm-mock-strip-bg:#fff4d6;--bm-mock-strip-text:#5a3d00;--bm-mock-marker:#f2bb64;--bm-mock-marker-text:#07111f;--bm-mock-shadow:rgba(10,10,10,.08);
-  --bm-mock-font:'Inter Variable',sans-serif;
+  --bm-mock-bg:#ffffff;--bm-mock-paper:#f1f1ef;--bm-mock-text:#0a0a0a;--bm-mock-muted:#6b6b6b;--bm-mock-border:rgba(17,17,17,.1);--bm-mock-border-strong:rgba(17,17,17,.16);
+  --bm-mock-night:#060b14;--bm-mock-ink:#0c0e12;--bm-mock-ink-2:#15181e;--bm-mock-on-dark:#ffffff;--bm-mock-on-dark-muted:rgba(255,255,255,.64);--bm-mock-on-dark-faint:rgba(255,255,255,.38);
+  --bm-mock-on-dark-line:rgba(255,255,255,.12);--bm-mock-glass:rgba(255,255,255,.06);--bm-mock-glass-2:rgba(255,255,255,.1);--bm-mock-glass-hi:rgba(255,255,255,.22);
+  --bm-mock-teal:#2dd4bf;--bm-mock-teal-glow:rgba(45,212,191,.35);--bm-mock-blue:#3f6dff;--bm-mock-steel:#273f57;--bm-mock-violet:#6a4cff;--bm-mock-amber:#d9a066;--bm-mock-rust:#a4492f;
+  --bm-mock-g0:linear-gradient(135deg,#d6b27a 0%,#8a6a55 45%,#2d4a7a 100%);--bm-mock-g1:linear-gradient(135deg,#3a1f2a 0%,#7a3b2c 55%,#c98a5a 100%);
+  --bm-mock-g2:linear-gradient(135deg,#102a3c 0%,#1f5a6e 55%,#77b3b8 100%);--bm-mock-g3:linear-gradient(135deg,#8ea05a 0%,#3e5a33 55%,#1a2a22 100%);
+  --bm-mock-spot:rgba(255,255,255,.08);--bm-mock-spot-light:rgba(45,212,191,.08);
+  --bm-mock-strip-bg:#fff4d6;--bm-mock-strip-text:#5a3d00;--bm-mock-marker:#f2bb64;--bm-mock-marker-text:#07111f;--bm-mock-shadow:rgba(10,10,10,.08);--bm-mock-shadow-deep:rgba(0,0,0,.45);
+  --bm-mock-font:'Inter Variable',sans-serif;--bm-mock-display:'Inter Tight Variable','Inter Variable',sans-serif;--bm-mock-mono:'IBM Plex Mono',ui-monospace,monospace;
   --display:'Space Grotesk Variable',sans-serif;--body:'Inter Variable',sans-serif
 }
 *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.55;overflow-x:hidden}button,input{font:inherit}a{color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}::selection{background:var(--cyan);color:var(--bg)}
