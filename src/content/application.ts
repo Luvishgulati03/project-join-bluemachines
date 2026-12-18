@@ -50,11 +50,11 @@ export const help={
   doneLabel:'where ive done it',
   cards:[
     {need:'build the agent end to end',done:"voice agents for client business workflows on getvocal's platform: conversation design, prompt architecture, intent handling. taken from the client's process to a live agent."},
-    {need:"wire it into the client's systems",done:"at growthx, one notification system across react native, next.js, convex, backend services and firebase. at pink unicorn, rapidero's core modules: contracts, consignments, invoicing, zone-based pricing."},
+    {need:"wire it into the client's systems",done:"at pink unicorn, an automation for rapidero's whole operation: onboarding, contracts, consignment notes, pickup and drop, invoicing, and zone-based pricing that picks the right rate and assigns each shipment."},
     {need:'keep it from making things up',done:'kelly answers from the real catalogue with rag and does pricing in code, never in the model. henry never sends an email or message without my approval.'},
-    {need:'test it and find what broke',done:'at growthx i built an adb framework that drives a real phone and checks push vs. silence against the os. 53 of 57 scenarios covered, saved about 2 days of qa.'},
+    {need:'test it and find what broke',done:'henry has automated tests that try to make it send without my approval or leak private data through its public chat, and the code stops each one.'},
     {need:'hindi, hinglish and messy speech',done:'kelly, a voice agent i built for a shop counter, handles english, hindi, hinglish and roman hindi.'},
-    {need:"work with the client's team",done:'at growthx i worked directly with the founders on priorities, requirements and launch, and tracked features with mixpanel. at pink unicorn, agents built for real client workflows.'}
+    {need:"work with the client's team",done:'at cvent i managed 10+ enterprise client accounts, mapped where they got stuck, and turned repeated problems into product briefs. at pink unicorn, i study how each client handles calls before designing their agent.'}
   ],
   closing:"thats the short version. i'd rather go deeper on any of it over a call."
 };
