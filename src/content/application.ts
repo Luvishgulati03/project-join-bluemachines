@@ -3,7 +3,7 @@ export const appHeader={
   eyebrow:'my application',
   title:'why im writing to blue machines',
   lines:[
-    "at pink unicorn i built voice agents for clients on getvocal's platform. im not working on getvocal now, but thats where i learned this. then i went through everything blue machines shows publicly.",
+    "at pink unicorn (a contract role) i was deployed as a forward deployed engineer to getvocal.ai, building voice agents for their clients. im not working on getvocal now, but thats where i learned this. then i went through everything blue machines shows publicly.",
     "here's what i think is different about you, how your products fit together, and what ive already built that's close to your work."
   ],
   source:"everything here comes from bluemachines.ai and getvocal.ai's public sites (checked 1 dec 2026). nothing from client work."
@@ -49,7 +49,7 @@ export const help={
   needLabel:'the work',
   doneLabel:'where ive done it',
   cards:[
-    {need:'build the agent end to end',done:"voice agents for client business workflows on getvocal's platform: conversation design, prompt architecture, intent handling. taken from the client's process to a live agent."},
+    {need:'build the agent end to end',done:"deployed as a forward deployed engineer to getvocal.ai: studied each client's process, then built the voice agent around it (call flow, prompts, intents) and took it live."},
     {need:"wire it into the client's systems",done:"at pink unicorn, an automation for rapidero's whole operation: onboarding, contracts, consignment notes, pickup and drop, invoicing, and zone-based pricing that picks the right rate and assigns each shipment."},
     {need:'keep it from making things up',done:'kelly answers from the real catalogue with rag and does pricing in code, never in the model. henry never sends an email or message without my approval.'},
     {need:'test it and find what broke',done:'henry has automated tests that try to make it send without my approval or leak private data through its public chat, and the code stops each one.'},
